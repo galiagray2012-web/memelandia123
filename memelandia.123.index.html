@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Memelandia XXL</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Roboto', sans-serif; }
+    body { background: linear-gradient(135deg, #ffe6f0, #cce0ff, #fff7b3); min-height:100vh; color:#000; }
+
+    /* ===== HEADER ===== */
+    header {
+        background: linear-gradient(90deg, #ffdd57, #ff69b4);
+        padding: 60px 20px;
+        text-align: center;
+        font-size: 4em;
+        font-weight: bold;
+        color: #fff;
+        text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        position: sticky;
+        top:0;
+        z-index: 1000;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+
+    /* ===== BOTONES ===== */
+    button {
+        padding: 18px 40px;
+        border:none;
+        border-radius: 15px;
+        font-size: 1.3em;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin: 15px;
+    }
+    .btn-pink { background: #ff69b4; color:white; }
+    .btn-pink:hover { background: #ff85c1; transform: scale(1.05); }
+    .btn-yellow { background: #ffdd57; color:black; }
+    .btn-yellow:hover { background: #ffe77c; transform: scale(1.05); }
+
+    /* ===== SECCIONES ===== */
+    section { width: 100%; max-width: 1600px; margin: 60px auto; padding: 0 20px; }
+
+    h2 { text-align:center; font-size:3em; margin-bottom:25px; color:#ff69b4; text-shadow:1px 1px 3px rgba(0,0,0,0.2);}
+    p { text-align:center; font-size:1.4em; margin-bottom:40px;}
+
+    /* ===== FORMULARIO ===== */
+    .upload-section {
+        background: #fff3f8;
+        padding: 40px;
+        border-radius: 25px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        text-align:center;
+        max-width:900px;
+        margin:auto;
+    }
+    .upload-section input[type="text"],
+    .upload-section input[type="file"] {
+        padding:18px;
+        width:80%;
+        margin:15px 0;
+        font-size:1.2em;
+        border-radius:10px;
+        border:1px solid #ccc;
+    }
+
+    /* ===== GALERÍA DE MEMES ===== */
+    .memes-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+        gap: 40px;
+    }
+
+    .meme-card {
+        background: #fff;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        transition: transform 0.3s, box-shadow 0.3s;
+        opacity:0;
+        transform: scale(0.95);
+        animation: appear 0.5s forwards;
+    }
+    .meme-card:hover {
+        transform: scale(1.08);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+    .meme-card img {
+        width:100%;
+        display:block;
+        border-bottom:6px solid #ff69b4;
+    }
+    .meme-caption {
+        padding:25px;
+        font-weight:bold;
+        font-size:1.6em;
+        text-align:center;
+        color:#333;
+    }
+
+    @keyframes appear {
+        to { opacity:1; transform: scale(1);}
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+        background: #ffdd57;
+        padding: 50px 20px;
+        text-align:center;
+        font-size:1.5em;
+        font-weight:bold;
+        box-shadow: 0 -6px 15px rgba(0,0,0,0.3);
+        margin-top:60px;
+    }
+</style>
+</head>
+<body>
+
+<header>Super Memelandia XXL 😂</header>
+
+<main>
+    <!-- FORMULARIO MEME DIARIO -->
+    <section class="upload-section">
+        <h2>Tu Meme Diario</h2>
+        <input type="file" id="yourMemeFile" accept="image/*"><br>
+        <input type="text" id="yourMemeCaption" placeholder="Texto del meme"><br>
+        <button class="btn-pink" onclick="addYourMeme()">Subir Meme</button>
+    </section>
+
+    <!-- FORMULARIO MEME VISITANTE -->
+    <section class="upload-section">
+        <h2>Comparte Tu Meme</h2>
+        <input type="file" id="visitorMemeFile" accept="image/*"><br>
+        <input type="text" id="visitorMemeCaption" placeholder="Texto del meme"><br>
+        <button class="btn-yellow" onclick="addVisitorMeme()">Compartir Meme</button>
+    </section>
+
+    <!-- GALERÍA DISNEY -->
+    <section>
+        <h2>Zona Disney 🎬</h2>
+        <div class="memes-gallery">
+            <div class="meme-card"><img src="https://i.imgflip.com/5f9bvv.jpg" alt="Meme Disney"><div class="meme-caption">Cuando Mufasa muere y lloras otra vez 😭</div></div>
+            <div class="meme-card"><img src="https://i.imgflip.com/7g7x3k.jpg" alt="Meme Disney"><div class="meme-caption">Yo: “solo una película más”... *Frozen empieza*</div></div>
+        </div>
+    </section>
+
+    <!-- GALERÍA ESCUELA -->
+    <section>
+        <h2>Zona Escuela 📚</h2>
+        <div class="memes-gallery">
+            <div class="meme-card"><img src="https://i.imgflip.com/76pm8r.jpg" alt="Meme Escuela"><div class="meme-caption">Profe: “el examen es fácil”... el examen:</div></div>
+            <div class="meme-card"><img src="https://i.imgflip.com/7h7c2p.jpg" alt="Meme Escuela"><div class="meme-caption">Cuando el profe dice “saquen una hoja” 😨</div></div>
+        </div>
+    </section>
+
+    <!-- GALERÍA RANDOM -->
+    <section>
+        <h2>Zona Random 🤯</h2>
+        <div class="memes-gallery">
+            <div class="meme-card"><img src="https://i.imgflip.com/30b1gx.jpg" alt="Meme Random"><div class="meme-caption">Internet en 2009 vs ahora 😂</div></div>
+            <div class="meme-card"><img src="https://i.imgflip.com/7hxgoj.jpg" alt="Meme Random"><div class="meme-caption">Yo tratando de ser productivo...</div></div>
+        </div>
+    </section>
+
+    <!-- GALERÍA ANIMALES -->
+    <section>
+        <h2>Zona Animales 🐶</h2>
+        <div class="memes-gallery">
+            <div class="meme-card"><img src="https://i.imgflip.com/4/4t0m5.jpg" alt="Meme Animales"><div class="meme-caption">Perro viendo que abriste una bolsa de papitas 👀</div></div>
+            <div class="meme-card"><img src="https://i.imgflip.com/7gq77r.jpg" alt="Meme Animales"><div class="meme-caption">Gato a las 3 AM corriendo maratón 🏃‍♂️🐱</div></div>
+        </div>
+    </section>
+</main>
+
+<footer>Hecho con ❤️ por Galia | Memelandia XXL © 2025</footer>
+
+<script>
+function createMemeCard(imgSrc, caption){
+    const card = document.createElement('div');
+    card.className = 'meme-card';
+    const img = document.createElement('img');
+    img.src = imgSrc;
+    img.alt = caption;
+    const captionDiv = document.createElement('div');
+    captionDiv.className = 'meme-caption';
+    captionDiv.innerText = caption;
+    card.appendChild(img);
+    card.appendChild(captionDiv);
+    return card;
+}
+
+function readAndAddMeme(fileInputId, captionInputId){
+    const fileInput = document.getElementById(fileInputId);
+    const captionInput = document.getElementById(captionInputId);
+    const file = fileInput.files[0];
+    const caption = captionInput.value;
+    if(!file || !caption){ alert('Selecciona una imagen y escribe un texto'); return;}
+    const reader = new FileReader();
+    reader.onload = function(e){
+        const memesContainer = document.getElementById('memes-container');
+        const card = createMemeCard(e.target.result, caption);
+        memesContainer?.prepend(card);
+        fileInput.value='';
+        captionInput.value='';
+    }
+    reader.readAsDataURL(file);
+}
+
+function addYourMeme(){ readAndAddMeme('yourMemeFile','yourMemeCaption'); }
+function addVisitorMeme(){ readAndAddMeme('visitorMemeFile','visitorMemeCaption'); }
+</script>
+
+</body>
+</html>
